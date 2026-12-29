@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#070b08">
+    <meta name="description" content="Agent Smith · Sanal Alem AI Ajanı: uyanan, kıyafet değiştiren, dans eden ve odalar arasında gezen Türkçe sohbet ajanı.">
+    <title>Agent Smith · Sanal Alem Ajanı</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%95%B6%EF%B8%8F%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#messageInput">Mesaj yazma alanına git</a>
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <div class="mobile-topbar">
+        <button type="button" class="menu-button" id="sidebarOpen" aria-label="Kontrol panelini aç" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+        </button>
+        <div class="mobile-brand"><span aria-hidden="true">🕶️</span><span>Agent Smith</span></div>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Ajan kontrol paneli">
+            <div class="sidebar-top">
+                <div class="side-brand">
+                    <div class="side-brand-icon" aria-hidden="true">🕶️</div>
+                    <div>
+                        <div class="side-brand-title">Agent Smith</div>
+                        <div class="side-brand-sub">AJAN KONTROL PANELİ</div>
+                    </div>
+                </div>
+                <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Kontrol panelini kapat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6 6 18"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <section class="status-panel" id="statusPanel" aria-label="Ajan durumu"></section>
+
+            <section class="engine-card local" aria-label="Cevap motoru">
+                <div class="engine-cap">Cevap motoru</div>
+                <div class="engine-name"><span class="engine-dot"></span>Yerel Türkçe motor</div>
+                <div class="engine-note">Tarayıcıda çalışan kurallı motor. İnternet, API anahtarı veya sunucu gerekmez.</div>
+            </section>
+
+            <button type="button" class="reset-button" id="resetButton">Yeni sohbet başlat</button>
+
+            <div class="side-section">Hızlı komutlar</div>
+            <div class="side-hint">Butona basmak, komutu yazıp göndermekle aynı.</div>
+
+            <div class="quick-list" id="quickList">
+                <button type="button" class="quick-button" data-command="Smith"><span class="quick-chevron" aria-hidden="true">›</span><span>Smith</span></button>
+                <button type="button" class="quick-button" data-command="rockçı ol ve dans et"><span class="quick-chevron" aria-hidden="true">›</span><span>rockçı ol ve dans et</span></button>
+                <button type="button" class="quick-button" data-command="çarşıya gidelim"><span class="quick-chevron" aria-hidden="true">›</span><span>çarşıya gidelim</span></button>
+                <button type="button" class="quick-button" data-command="nasılsın"><span class="quick-chevron" aria-hidden="true">›</span><span>nasılsın</span></button>
+                <button type="button" class="quick-button" data-command="tamam"><span class="quick-chevron" aria-hidden="true">›</span><span>tamam</span></button>
+            </div>
+
+            <details class="guide">
+                <summary>Neler söyleyebilirim?</summary>
+                <ul>
+                    <li><strong>Uyandır:</strong> <code>Smith</code>, <code>Agent</code>, <code>Ajan</code></li>
+                    <li><strong>Kıyafet:</strong> <code>rockçı ol</code>, <code>smokin giy</code>, <code>yazlık moda geç</code>, <code>pembe giy</code></li>
+                    <li><strong>Aksiyon:</strong> <code>dans et</code>, <code>el salla</code>, <code>beni takip et</code>, <code>burada dur</code></li>
+                    <li><strong>Oda değiştir:</strong> <code>çarşıya gidelim</code>, <code>rock kulübüne git</code></li>
+                    <li><strong>Uyut:</strong> <code>tamam</code></li>
+                </ul>
+            </details>
+        </aside>
+
+        <div class="main">
+            <main class="main-inner" id="mainContent">
+                <noscript>
+                    <div class="noscript">Bu etkileşimli sürüm için tarayıcınızda JavaScript açık olmalı.</div>
+                </noscript>
+
+                <header class="hero">
+                    <div class="hero-main">
+                        <div class="hero-avatar" aria-hidden="true">🕶️</div>
+                        <div>
+                            <div class="hero-eyebrow">Sanal Alem Ajanı · Hürriyet Dünyası</div>
+                            <h1 class="hero-title">Agent Smith</h1>
+                            <p class="hero-sub">Seninle dolaşan, kıyafet değiştiren, dans eden ve odadan odaya geçen yapay zekâ arkadaşın.</p>
+                        </div>
+                    </div>
+                    <span class="status-badge asleep" id="heroBadge"><span class="state-dot"></span><span id="heroBadgeText">Uykuda</span></span>
+                </header>
+
+                <section class="empty-panel" id="emptyPanel" aria-label="Başlangıç">
+                    <div class="empty-orb" aria-hidden="true">🕶️</div>
+                    <div class="empty-title">Agent Smith şu an uykuda</div>
+                    <p class="empty-text">Ona seslenince uyanır. <span class="kbd">Smith</span>, <span class="kbd">Agent</span> veya <span class="kbd">Ajan</span> yazarak başla. Uyandığında kıyafet değiştirebilir, dans edebilir ve odalar arasında gezebilir.</p>
+                </section>
+
+                <section class="chat-panel" id="chatPanel" role="log" aria-live="polite" aria-label="Sohbet" hidden></section>
+            </main>
+        </div>
+
+        <div class="composer-wrap">
+            <div class="composer-inner">
+                <form class="composer" id="chatForm" novalidate>
+                    <label class="sr-only" for="messageInput">Agent Smith'e mesaj yaz</label>
+                    <textarea id="messageInput" name="message" rows="1" maxlength="500" placeholder="Agent Smith'e yaz…  örn. Smith" autocomplete="off" autocapitalize="sentences" spellcheck="true" enterkeyhint="send"></textarea>
+                    <button type="submit" class="send-button" id="sendButton" aria-label="Mesajı gönder" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 19V5"></path>
+                            <path d="m5 12 7-7 7 7"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="agent_smith.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
